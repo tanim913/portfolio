@@ -3,6 +3,7 @@ import { Anybody, Hanken_Grotesk, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import Cosmos from "@/components/Cosmos";
 import Foot from "@/components/Foot";
+import Jump from "@/components/Jump";
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import { person } from "./content";
@@ -23,15 +24,15 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#05070b", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#05070b", colorScheme: "dark light" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the inline script adds "js"/"flown" before React loads, and browser
+    // suppressHydrationWarning: the inline script adds "js"/"flown"/data-theme before React loads, and browser
     // extensions add attributes to <html>/<body>; both differ from the server HTML on purpose
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');if(location.search.includes('flown'))d.classList.add('flown');try{if(sessionStorage.getItem('booted'))d.classList.add('booted');sessionStorage.setItem('booted','1')}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t;if(location.search.includes('flown'))d.classList.add('flown');try{if(sessionStorage.getItem('booted'))d.classList.add('booted');sessionStorage.setItem('booted','1')}catch(e){}" }} />
       </head>
       <body suppressHydrationWarning>
         <a className="skip" href="#main">Skip to content</a>
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="cloth" id="main">{children}</main>
         <Foot />
         <SmoothScroll />
+        <Jump />
       </body>
     </html>
   );

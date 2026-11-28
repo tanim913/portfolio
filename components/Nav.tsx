@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { galaxies } from "@/app/registry";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Nav({ email }: { email: string }) {
   const path = usePathname();
@@ -13,7 +14,7 @@ export default function Nav({ email }: { email: string }) {
         <ul>
           {galaxies.map((g) => (
             <li key={g.id}>
-              <Link href={g.path} aria-current={path.startsWith(g.path) ? "page" : undefined}>
+              <Link href={g.path} data-jump={g.id} data-brief aria-current={path.startsWith(g.path) ? "page" : undefined}>
                 {g.name.split(" ")[0]}
                 {g.name.includes(" ") && <span className="nav-tail">{g.name.split(" ").slice(1).join(" ")}</span>}
               </Link>
@@ -21,7 +22,10 @@ export default function Nav({ email }: { email: string }) {
           ))}
         </ul>
       </nav>
-      <a className="btn btn-small" href={`mailto:${email}`}>Email me</a>
+      <div className="top-act">
+        <ThemeToggle />
+        <a className="btn btn-small" href={`mailto:${email}`}>Email me</a>
+      </div>
     </header>
   );
 }

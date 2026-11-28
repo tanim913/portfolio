@@ -103,7 +103,7 @@ export default function Home() {
         <ul className="gal-grid">
           {galaxies.map((g) => (
             <li key={g.id}>
-              <Link href={g.path} className="gal" data-kind={g.id}>
+              <Link href={g.path} className="gal" data-kind={g.id} data-jump={g.id}>
                 <span className="gal-view" data-galaxy={g.id} aria-hidden="true" />
                 <span className="gal-text">
                   <span className="gal-name">{g.name}</span>
