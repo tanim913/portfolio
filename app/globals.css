@@ -1052,10 +1052,18 @@ main.cloth { position: relative; z-index: 1; padding-top: var(--head); }
   animation: j-show calc(520ms * var(--k)) ease calc(120ms * var(--k)) forwards; }
 .jt-warp { inset: 0; animation: jt-in calc(700ms * var(--k)) var(--eo) both; }
 .jt-warp-l { left: 50%; top: 50%; width: 120vmax; height: 120vmax; margin: -60vmax 0 0 -60vmax; opacity: 0;
-  animation: jt-warp calc(900ms * var(--k)) var(--in) calc((150ms + var(--i) * 180ms) * var(--k)) infinite; }
-.jt-warp-l svg path { stroke-width: 0.22; stroke-linecap: round; vector-effect: none; }
-.jt-warp-l svg path.hot { stroke: var(--signal); }
-@keyframes jt-warp { 0% { transform: scale(0.15); opacity: 0; } 20% { opacity: 1; } 85% { opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+  animation: jt-warp calc(1200ms * var(--k)) cubic-bezier(0.45, 0, 0.9, 0.55) calc((120ms + var(--i) * 200ms) * var(--k)) infinite; }
+/* each path carries its gradient stroke inline (inline style beats the shared .jump svg path rule) */
+.jump .jt-warp-l svg { position: absolute; inset: 0; }
+.jump .jt-warp-l svg path { stroke-linecap: round; vector-effect: none; }
+/* the flare: a wide soft smear underneath, a thin bright core and head on top; the blur sits under
+   the layer's scale, so the smear widens as the flares rush toward you */
+.jump .jt-warp-l .glow { filter: blur(4px); opacity: 0.5; }
+.jump .jt-warp-l .glow path { stroke-width: 0.85; }
+.jump .jt-warp-l .core { filter: blur(0.5px); }
+.jump .jt-warp-l .core path { stroke-width: 0.28; }
+.jump .jt-warp-l .core path.head { stroke-width: 1.1; }
+@keyframes jt-warp { 0% { transform: scale(0.25); opacity: 0; } 30% { opacity: 1; } 72% { opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
 .jt-rings { inset: 0; animation: jt-in calc(700ms * var(--k)) var(--eo) both; }
 @keyframes jt-in { from { transform: translate(calc(var(--x) - 50vw), calc(var(--y) - 50vh)) scale(0.6); } }
 .jt-ring { left: 50%; top: 50%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; opacity: 0;

@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 // while the next page is being built on the main thread.
 //   office   two docking-bay doors slide shut; gates in the door's chamfer shape (Odoo 15 to 20)
 //            stream through the port window between them; the doors open onto the new page
-//   personal a time tunnel at light speed: star streaks rush out of a glowing core, clock-dial rings
+//   personal a time tunnel: straight light flares rush out of a glowing core, clock-dial rings
 //            twist toward you, the hands spin to a blur, and the light opens onto the new page
 //   other    an eight-blade lens aperture twists shut, a scan line reads it, then it opens
 //   hobby    a ruled page swings in on its spine, writes itself in ink, and turns away
@@ -60,15 +60,19 @@ const DIAL = Array.from({ length: 60 }, (_, i) => {
   return `M${(Math.sin(a) * r1).toFixed(2)} ${(-Math.cos(a) * r1).toFixed(2)}L${(Math.sin(a) * r2).toFixed(2)} ${(-Math.cos(a) * r2).toFixed(2)}`;
 }).join("");
 
-// light-speed streaks: per layer, radial dashes at seeded angles; scaling the layer outward stretches them
-const WARP = Array.from({ length: 5 }, (_, l) => {
-  let cool = "", hot = "";
-  for (let i = 0; i < 70; i++) {
-    const a = rnd(l * 100 + i) * Math.PI * 2, r = 6 + rnd(l * 100 + i + 50) * 52, len = 4 + rnd(l * 100 + i + 25) * 22;
-    const seg = `M${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}L${(Math.cos(a) * (r + len)).toFixed(1)} ${(Math.sin(a) * (r + len)).toFixed(1)}`;
-    if (i % 23 === 0) hot += seg; else cool += seg;
+// time-tunnel flares: per layer, a few straight radial streaks leaving the core. Each is drawn twice:
+// a wide blurred glow underneath and a thin core with a bright head on top, so it reads as light
+// leaving a soft flare behind it. Scaling the layer outward stretches them.
+const WARP = Array.from({ length: 6 }, (_, l) => {
+  let cool = "", hot = "", heads = "";
+  for (let i = 0; i < 14; i++) {
+    const a = rnd(l * 100 + i) * Math.PI * 2, r = 6 + rnd(l * 100 + i + 50) * 34, len = 26 + rnd(l * 100 + i + 25) * 40;
+    const pt = (t: number) => `${(Math.cos(a) * (r + len * t)).toFixed(1)} ${(Math.sin(a) * (r + len * t)).toFixed(1)}`;
+    const seg = `M${pt(0)}L${pt(1)}`;
+    if ((l * 14 + i) % 13 === 0) hot += seg; else cool += seg;
+    heads += `M${pt(1)}l0.01 0`; // a round-capped dot: the flare's bright head
   }
-  return { cool, hot };
+  return { cool, hot, heads };
 });
 
 function Personal({ brief }: { brief: boolean }) {
@@ -78,7 +82,26 @@ function Personal({ brief }: { brief: boolean }) {
       <div className="jt-warp">
         {WARP.map((w, i) => (
           <div key={i} className="jt-warp-l" style={v({ "--i": i })}>
-            <svg viewBox="-100 -100 200 200"><path d={w.cool} /><path className="hot" d={w.hot} /></svg>
+            <svg className="glow" viewBox="-100 -100 200 200">
+              <path d={w.cool} style={{ stroke: `url(#jt-c${i})` }} />
+              <path d={w.hot} style={{ stroke: `url(#jt-h${i})` }} />
+            </svg>
+            <svg className="core" viewBox="-100 -100 200 200">
+              <defs>
+                <radialGradient id={`jt-c${i}`} gradientUnits="userSpaceOnUse" r={100}>
+                  <stop offset="0.04" stopColor="currentColor" stopOpacity={0} />
+                  <stop offset="0.45" stopColor="currentColor" stopOpacity={0.35} />
+                  <stop offset="1" stopColor="currentColor" stopOpacity={1} />
+                </radialGradient>
+                <radialGradient id={`jt-h${i}`} gradientUnits="userSpaceOnUse" r={100}>
+                  <stop offset="0.04" stopColor="var(--signal)" stopOpacity={0} />
+                  <stop offset="1" stopColor="var(--signal)" stopOpacity={1} />
+                </radialGradient>
+              </defs>
+              <path d={w.cool} style={{ stroke: `url(#jt-c${i})` }} />
+              <path d={w.hot} style={{ stroke: `url(#jt-h${i})` }} />
+              <path className="head" d={w.heads} style={{ stroke: `url(#jt-c${i})` }} />
+            </svg>
           </div>
         ))}
       </div>
