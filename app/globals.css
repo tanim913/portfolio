@@ -910,3 +910,7 @@ main.cloth { position: relative; z-index: 1; padding-top: var(--head); }
 @media (max-width: 1023px) { .edu-home { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .edu-certs { grid-template-columns: minmax(0, 1fr); } }
 .edu-card { max-width: 640px; }
+
+/* the boot screen plays once per visit; later home visits go straight in */
+.booted .preloader { display: none !important; }
+.booted.js .hero-copy > *, .booted.js .scope { animation-delay: 0s !important; animation-duration: 0.6s; }

@@ -11,7 +11,7 @@
 | When | Aug 2026 – ongoing |
 | Live | https://odoo-lessons.tanim-aziz913.workers.dev (password-protected, for enrolled students only) |
 | Stack | HTML, CSS and JS lecture pages; Odoo 19 course modules (Python, XML, Owl JS); an encrypted static site on Cloudflare Workers |
-| Code | github.com/tanim913/odoo_lessons (private) |
+| Code | a private repository |
 
 ## What I taught: one lecture sheet per module
 Seven sheets are published so far.

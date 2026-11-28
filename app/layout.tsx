@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // extensions add attributes to <html>/<body>; both differ from the server HTML on purpose
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');if(location.search.includes('flown'))document.documentElement.classList.add('flown')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');if(location.search.includes('flown'))d.classList.add('flown');try{if(sessionStorage.getItem('booted'))d.classList.add('booted');sessionStorage.setItem('booted','1')}catch(e){}" }} />
       </head>
       <body suppressHydrationWarning>
         <a className="skip" href="#main">Skip to content</a>

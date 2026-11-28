@@ -21,7 +21,10 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 // Renders one sanitised dossier into an organised file: a spec strip from the key/value table,
 // a mission brief from the opening paragraphs, and sections whose ### features become module panels.
 export function loadDoc(file: string): Doc {
-  const raw = fs.readFileSync(path.join(process.cwd(), "content", file), "utf8");
+  // bare "github.com/…", "tanim913.github.io/…" and "codeforces.com/…" in the notes become real links
+  const raw = fs
+    .readFileSync(path.join(process.cwd(), "content", file), "utf8")
+    .replace(/(^|[\s(·|:])((?:github\.com|tanim913\.github\.io|codeforces\.com)\/[^\s)|,;`]+?)(?=[\s)|,;]|\.(?:\s|$)|$)/gm, "$1[$2](https://$2)");
   const marked = new Marked({
     gfm: true,
     renderer: {
@@ -52,7 +55,7 @@ export function loadDoc(file: string): Doc {
   const headings: Heading[] = [];
   const seen = new Map<string, number>();
   const uid = (t: string) => {
-    let id = slugify(t);
+    const id = slugify(t);
     const n = seen.get(id) ?? 0;
     seen.set(id, n + 1);
     return n ? `${id}-${n}` : id;
