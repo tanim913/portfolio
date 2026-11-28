@@ -1,0 +1,46 @@
+import type { Metadata, Viewport } from "next";
+import { Anybody, Hanken_Grotesk, Martian_Mono } from "next/font/google";
+import "./globals.css";
+import Cosmos from "@/components/Cosmos";
+import Foot from "@/components/Foot";
+import Nav from "@/components/Nav";
+import SmoothScroll from "@/components/SmoothScroll";
+import { person } from "./content";
+
+const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
+const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body" });
+const mono = Martian_Mono({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mono" });
+
+export const metadata: Metadata = {
+  title: "K. M. Azizullah Tanim · Software developer, Odoo and full stack",
+  description:
+    "Software developer in Dhaka. Client work on every Odoo version from 15 to 20, plus web, mobile and AI apps I build and release myself.",
+  authors: [{ name: "K. M. Azizullah Tanim" }],
+  openGraph: {
+    title: "K. M. Azizullah Tanim · Software developer",
+    description: "Odoo 15 to 20 client work, own web, mobile and AI apps, teaching and research.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = { themeColor: "#05070b", colorScheme: "dark" };
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    // suppressHydrationWarning: the inline script adds "js"/"flown" before React loads, and browser
+    // extensions add attributes to <html>/<body>; both differ from the server HTML on purpose
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');if(location.search.includes('flown'))document.documentElement.classList.add('flown')" }} />
+      </head>
+      <body suppressHydrationWarning>
+        <a className="skip" href="#main">Skip to content</a>
+        <Cosmos />
+        <Nav email={person.email} />
+        <main className="cloth" id="main">{children}</main>
+        <Foot />
+        <SmoothScroll />
+      </body>
+    </html>
+  );
+}
