@@ -30,7 +30,7 @@ export default function Education() {
           <figure className="patch cert">
             <a href="/img/cert-degree-1400.webp" target="_blank" rel="noopener">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/cert-degree-720.webp" alt="B.Sc. degree certificate from Ahsanullah University of Science and Technology, awarded 6 July 2022, with personal numbers blurred" width={720} height={513} loading="lazy" />
+              <img src="/img/cert-degree-720.webp" alt="B.Sc. degree certificate from Ahsanullah University of Science and Technology, awarded 6 July 2022, with personal numbers blurred" width={720} height={513} />
             </a>
             <figcaption>B.Sc. in Computer Science and Engineering, AUST, awarded 6 July 2022</figcaption>
           </figure>

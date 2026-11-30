@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Views from "@/components/Views";
+import JsonLd from "@/components/JsonLd";
+import { SITE, metaDescription } from "@/lib/site";
 import { entries, galaxies, pathOf } from "@/app/registry";
 import { longDate, posts } from "@/lib/blog";
 
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/writing/[slug]">)
   const { slug } = await params;
   const p = posts().find((x) => x.slug === slug);
   return p
-    ? { title: `${p.title} · K. M. Azizullah Tanim`, description: p.summary, openGraph: { title: p.title, description: p.summary, type: "article", publishedTime: p.date } }
+    ? { title: p.title, description: metaDescription(p.summary), openGraph: { title: p.title, description: metaDescription(p.summary), type: "article", publishedTime: p.date, images: [{ url: "/opengraph-image", width: 1200, height: 630 }], authors: ["K. M. Azizullah Tanim"] } }
     : { title: "Not found" };
 }
 
@@ -29,6 +31,19 @@ export default async function Post({ params }: PageProps<"/writing/[slug]">) {
   const project = p.project ? entries.find((e) => e.slug === p.project) : undefined;
   return (
     <article className="dossier wrap post">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: p.title,
+        description: p.summary,
+        datePublished: p.date,
+        dateModified: p.date,
+        keywords: p.tags.join(", "),
+        url: `${SITE}/writing/${p.slug}`,
+        mainEntityOfPage: `${SITE}/writing/${p.slug}`,
+        inLanguage: "en",
+        author: { "@type": "Person", name: "K. M. Azizullah Tanim", url: SITE },
+      }} />
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/writing">Dev notes</Link><span>/</span><span aria-current="page">{p.title}</span></nav>
       <div className="post-grid">
         <aside className="post-rail" aria-label="About this post">

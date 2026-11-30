@@ -3,6 +3,8 @@ import Decode from "@/components/Decode";
 import Scope from "@/components/Scope";
 import Door from "@/components/Door";
 import SkillDeck from "@/components/SkillDeck";
+import JsonLd from "@/components/JsonLd";
+import { SITE } from "@/lib/site";
 import { CV, entries, galaxies, inGalaxy, pathOf } from "./registry";
 import { person, tools } from "./content";
 
@@ -13,9 +15,30 @@ const NOW = [
   { k: "Docked", t: "Releasing my own apps", d: "Web, Android and desktop releases with public builds and sites, all open source.", href: "/launches" },
 ];
 
+const IDENTITY = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE}/#person`,
+      name: person.name,
+      url: SITE,
+      image: `${SITE}/img/portrait-960.webp`,
+      jobTitle: "Software developer",
+      description: "Odoo and full-stack developer in Dhaka, Bangladesh.",
+      worksFor: { "@type": "Organization", name: "Bista Solutions" },
+      address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
+      knowsAbout: ["Odoo", "Python", "Owl", "Next.js", "Flutter", "PostgreSQL"],
+      sameAs: [person.github, person.linkedin],
+    },
+    { "@type": "WebSite", "@id": `${SITE}/#site`, url: SITE, name: person.name, inLanguage: "en", publisher: { "@id": `${SITE}/#person` } },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <JsonLd data={IDENTITY} />
       <div className="preloader" aria-hidden="true">
         <ol className="boot">
           <li><span>Systems check</span><b>OK</b></li>
