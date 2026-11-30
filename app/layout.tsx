@@ -31,6 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // extensions add attributes to <html>/<body>; both differ from the server HTML on purpose
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        {/* the deployed commit, so the release script can tell when this build is live */}
+        <meta name="x-build" content={process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local"} />
         <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t;if(location.search.includes('flown'))d.classList.add('flown');try{if(sessionStorage.getItem('booted'))d.classList.add('booted');sessionStorage.setItem('booted','1')}catch(e){}" }} />
       </head>
       <body suppressHydrationWarning>

@@ -8,8 +8,8 @@ import { usePathname, useRouter } from "next/navigation";
 // while the next page is being built on the main thread.
 //   office   two docking-bay doors slide shut; gates in the door's chamfer shape (Odoo 15 to 20)
 //            stream through the port window between them; the doors open onto the new page
-//   personal a time tunnel: straight light flares rush out of a glowing core, clock-dial rings
-//            twist toward you, the hands spin to a blur, and the light opens onto the new page
+//   personal three apps (web, desktop, phone) rise as device frames, load and go live, then launch
+//            upward into points of light as the new page opens
 //   other    an eight-blade lens aperture twists shut, a scan line reads it, then it opens
 //   hobby    a ruled page swings in on its spine, writes itself in ink, and turns away
 //   notes    a source listing types itself and scrolls under a caret (the Dev notes header link)
@@ -55,65 +55,27 @@ function Office({ brief }: { brief: boolean }) {
   );
 }
 
-// a clock face for the time tunnel: 60 ticks, longer every five
-const DIAL = Array.from({ length: 60 }, (_, i) => {
-  const a = (i / 60) * Math.PI * 2, r1 = 100, r2 = i % 5 ? 95 : 88;
-  return `M${(Math.sin(a) * r1).toFixed(2)} ${(-Math.cos(a) * r1).toFixed(2)}L${(Math.sin(a) * r2).toFixed(2)} ${(-Math.cos(a) * r2).toFixed(2)}`;
-}).join("");
-
-// time-tunnel flares: per layer, a few straight radial streaks leaving the core. Each is drawn as a
-// wide faint halo under a thin core with a bright head, so it reads as light leaving a soft flare
-// behind it, without any blur filter (filters on big scaling layers are what made phones stutter).
-const WARP = Array.from({ length: 4 }, (_, l) => {
-  let cool = "", hot = "", heads = "";
-  for (let i = 0; i < 12; i++) {
-    const a = rnd(l * 100 + i) * Math.PI * 2, r = 6 + rnd(l * 100 + i + 50) * 34, len = 26 + rnd(l * 100 + i + 25) * 40;
-    const pt = (t: number) => `${(Math.cos(a) * (r + len * t)).toFixed(1)} ${(Math.sin(a) * (r + len * t)).toFixed(1)}`;
-    const seg = `M${pt(0)}L${pt(1)}`;
-    if ((l * 12 + i) % 11 === 0) hot += seg; else cool += seg;
-    heads += `M${pt(1)}l0.01 0`; // a round-capped dot: the flare's bright head
-  }
-  return { cool, hot, heads };
-});
+// personal: "ship it". Three apps (web, desktop, phone) rise out of the galaxy as hairline device
+// frames, their screens load, each lights its red "live" dot, and on arrival they launch upward and
+// shrink into points of light, joining the cluster. Small layers that only move, scale and fade.
+const DEVICES = [
+  { kind: "web", w: "58vmin", h: "38vmin", lines: [0.92, 0.55, 0.78, 0.4] },
+  { kind: "desk", w: "50vmin", h: "33vmin", lines: [0.7, 0.9, 0.5, 0.65] },
+  { kind: "phone", w: "22vmin", h: "44vmin", lines: [0.8, 0.6, 0.85, 0.5, 0.7] },
+];
 
 function Personal({ brief }: { brief: boolean }) {
   return (
     <>
-      <div className="jt-walls" />
-      <div className="jt-warp">
-        {WARP.map((w, i) => (
-          <div key={i} className="jt-warp-l" style={v({ "--i": i })}>
-            <svg className="core" viewBox="-100 -100 200 200">
-              <defs>
-                <radialGradient id={`jt-c${i}`} gradientUnits="userSpaceOnUse" r={100}>
-                  <stop offset="0.04" stopColor="currentColor" stopOpacity={0} />
-                  <stop offset="0.45" stopColor="currentColor" stopOpacity={0.35} />
-                  <stop offset="1" stopColor="currentColor" stopOpacity={1} />
-                </radialGradient>
-                <radialGradient id={`jt-h${i}`} gradientUnits="userSpaceOnUse" r={100}>
-                  <stop offset="0.04" stopColor="var(--signal)" stopOpacity={0} />
-                  <stop offset="1" stopColor="var(--signal)" stopOpacity={1} />
-                </radialGradient>
-              </defs>
-              <path className="halo" d={w.cool} style={{ stroke: `url(#jt-c${i})` }} />
-              <path d={w.cool} style={{ stroke: `url(#jt-c${i})` }} />
-              <path d={w.hot} style={{ stroke: `url(#jt-h${i})` }} />
-              <path className="head" d={w.heads} style={{ stroke: `url(#jt-c${i})` }} />
-            </svg>
-          </div>
-        ))}
-      </div>
-      <div className="jt-rings">
-        {Array.from({ length: brief ? 4 : 6 }, (_, i) => (
-          <div key={i} className={`jt-ring${i === 3 ? " hot" : ""}`} style={v({ "--i": i, "--turn": `${i % 2 ? -1 : 1}` })}>
-            <svg viewBox="-110 -110 220 220"><circle r={100} /><path d={DIAL} /></svg>
-          </div>
-        ))}
-      </div>
-      <div className="jt-core" />
-      <div className="jt-clock"><i className="h" /><i className="m" /><b /></div>
-      {!brief && <p className="jt-read">16 launches · time unwinding</p>}
-      <div className="jt-flash" />
+      <div className="jl-sky" />
+      {DEVICES.map((d, i) => (
+        <div key={d.kind} className={`jl-dev jl-${d.kind}`} style={v({ "--i": i, "--w": d.w, "--h": d.h })}>
+          <i className="jl-chrome" />
+          {d.lines.map((l, j) => <i key={j} className="jl-line" style={v({ "--j": j, "--l": l })} />)}
+          <b className="jl-live" />
+        </div>
+      ))}
+      {!brief && <p className="jl-read">16 launches · web · desktop · mobile</p>}
     </>
   );
 }
