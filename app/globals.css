@@ -1153,3 +1153,69 @@ main.cloth { position: relative; z-index: 1; padding-top: var(--head); }
 
 /* the narrowest phones: the two bottom scope tags would collide; the coordinates already say where */
 @media (max-width: 359px) { .scope-tag.br { display: none; } }
+
+/* ——— live data: views, now line ——— */
+.views { white-space: nowrap; }
+.foot-now { display: grid; gap: 6px; max-width: 62ch; }
+.foot-now .foot-k { color: var(--signal); margin-right: 6px; }
+
+/* ——— contact and signals ——— */
+.tx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.tx-h { margin: 0 0 8px; font: 600 clamp(1.4rem, 2.4vw, 1.9rem)/1.15 var(--display); font-variation-settings: "wdth" 110; scroll-margin-top: calc(var(--head) + 24px); }
+.tx-note { margin: 0 0 24px; color: var(--ink-2); }
+.tx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.tx-row { display: grid; gap: 8px; min-width: 0; }
+.tx-wide, .tx-foot, .tx-error { grid-column: 1 / -1; }
+.tx label { font: 400 0.64rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.tx input, .tx textarea {
+  width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--line-2); border-radius: 2px;
+  background: rgba(var(--panel-rgb), 0.72); color: var(--ink); font: 400 1rem/1.5 var(--body);
+  caret-color: var(--signal); transition: border-color 0.2s;
+}
+.tx textarea { resize: vertical; min-height: 88px; }
+.tx input:hover, .tx textarea:hover { border-color: var(--ink-3); }
+.tx input:focus-visible, .tx textarea:focus-visible { outline: 1.5px solid var(--signal); outline-offset: 2px; border-color: var(--ink-3); }
+.tx-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.tx button:disabled { opacity: 0.6; cursor: progress; }
+.tx-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.tx-error { margin: 0; color: var(--signal); }
+.tx-done { margin: 0; padding: 16px 18px; border: 1px solid var(--line-2); border-left: 1px solid var(--signal); color: var(--ink); background: rgba(var(--panel-rgb), 0.6); }
+.tx-empty { margin: 28px 0 0; }
+.signals { list-style: none; margin: 36px 0 0; padding: 0; display: grid; }
+.signals li { padding: 16px 0; border-top: 1px solid var(--line); }
+.signals li p { margin: 0; overflow-wrap: anywhere; }
+.signals li p:first-child { color: var(--ink); }
+.signals li .meta { margin-top: 6px; }
+
+/* ——— writing ——— */
+.log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.log-entry {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 8px 32px; align-items: baseline;
+  padding: 24px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none;
+  transition: background-color 0.25s, padding 0.35s var(--ease-out);
+}
+.log-entry:hover, .log-entry:focus-visible { background: rgba(var(--panel-rgb), 0.55); padding-inline: 12px; }
+.log-main { display: grid; gap: 8px; min-width: 0; }
+.log-title { color: var(--ink); font: 600 clamp(1.15rem, 2vw, 1.45rem)/1.2 var(--display); font-variation-settings: "wdth" 106; }
+.log-entry:hover .log-title { color: var(--strong); }
+.log-sum { color: var(--ink-2); max-width: 70ch; }
+.log-side { white-space: nowrap; }
+.post-head { max-width: 74ch; padding-bottom: 32px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
+.post-head h1 { margin: 14px 0 16px; font: 700 clamp(2rem, 4.4vw, 3.6rem)/1.02 var(--display); font-variation-settings: "wdth" 112; letter-spacing: -0.02em; text-wrap: balance; }
+.post-from { margin-top: 18px; }
+.post-from a { color: var(--ink-2); }
+.post-body { font-size: 1.06rem; line-height: 1.75; }
+.post-body h2 { margin-top: 48px; }
+.post-body a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--signal); }
+.prose pre {
+  margin: 0 0 22px; padding: 16px 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 2px;
+  background: rgba(var(--panel-rgb), 0.85); font: 400 0.84rem/1.65 var(--mono); color: var(--ink); tab-size: 4;
+}
+.prose pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+
+@media (max-width: 1023px) { .tx-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .tx { grid-template-columns: minmax(0, 1fr); }
+  .log-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .log-side { white-space: normal; }
+}

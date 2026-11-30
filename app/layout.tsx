@@ -6,7 +6,6 @@ import Foot from "@/components/Foot";
 import Jump from "@/components/Jump";
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
-import { person } from "./content";
 
 const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
 const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body" });
@@ -37,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body suppressHydrationWarning>
         <a className="skip" href="#main">Skip to content</a>
         <Cosmos />
-        <Nav email={person.email} />
+        <Nav />
         <main className="cloth" id="main">{children}</main>
         <Foot />
         <SmoothScroll />

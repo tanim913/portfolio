@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { galaxies } from "@/app/registry";
 import ThemeToggle from "./ThemeToggle";
 
-export default function Nav({ email }: { email: string }) {
+export default function Nav() {
   const path = usePathname();
   return (
     <header className="top">
@@ -20,11 +20,12 @@ export default function Nav({ email }: { email: string }) {
               </Link>
             </li>
           ))}
+          <li><Link href="/writing" aria-current={path.startsWith("/writing") ? "page" : undefined}>Writing</Link></li>
         </ul>
       </nav>
       <div className="top-act">
         <ThemeToggle />
-        <a className="btn btn-small" href={`mailto:${email}`}>Email me</a>
+        <Link className="btn btn-small" href="/contact">Contact</Link>
       </div>
     </header>
   );

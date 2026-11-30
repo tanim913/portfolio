@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Emblem from "./Emblem";
+import Views from "./Views";
 import { galaxies, pathOf, type Entry, pageEntries } from "@/app/registry";
 import { loadDoc } from "@/lib/md";
 
@@ -25,7 +26,7 @@ export default function Dossier({ entry, lead }: { entry: Entry; lead?: React.Re
         </span>
         <div>
           <h1>{entry.title}</h1>
-          <p className="meta">{entry.meta}{featureCount ? ` · ${featureCount} modules documented` : ""}</p>
+          <p className="meta">{entry.meta}{featureCount ? ` · ${featureCount} modules documented` : ""}<Views /></p>
           <p className="lede">{doc.h1}</p>
         </div>
       </header>
