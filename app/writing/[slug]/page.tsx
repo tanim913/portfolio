@@ -30,17 +30,30 @@ export default async function Post({ params }: PageProps<"/writing/[slug]">) {
   return (
     <article className="dossier wrap post">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/writing">Writing</Link><span>/</span><span aria-current="page">{p.title}</span></nav>
-      <header className="post-head">
-        <p className="meta"><time dateTime={p.date}>{longDate(p.date)}</time> · {p.minutes} min read<Views /></p>
-        <h1>{p.title}</h1>
-        <p className="lede">{p.summary}</p>
-        <p className="meta post-from">
-          From {g?.name.toLowerCase() ?? p.origin}
-          {project && <> · <Link href={pathOf(project)}>{project.title}</Link></>}
-          {p.tags.length > 0 && <> · {p.tags.join(", ")}</>}
-        </p>
-      </header>
-      <div className="prose post-body" dangerouslySetInnerHTML={{ __html: p.html }} />
+      <div className="post-grid">
+        <aside className="post-rail" aria-label="About this post">
+          <dl className="post-facts">
+            <div><dt>Published</dt><dd><time dateTime={p.date}>{longDate(p.date)}</time></dd></div>
+            <div><dt>Reading</dt><dd>{p.minutes} min<Views /></dd></div>
+            <div><dt>From</dt><dd>{g?.name ?? p.origin}{project && <><br /><Link href={pathOf(project)}>{project.title}</Link></>}</dd></div>
+            {p.tags.length > 0 && <div className="post-tags"><dt>Tags</dt><dd><ul>{p.tags.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>}
+          </dl>
+          {p.headings.length > 1 && (
+            <nav className="toc post-toc" aria-label="On this page">
+              <p className="meta">On this page</p>
+              <i className="toc-progress" aria-hidden="true" />
+              <ol>{p.headings.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+        </aside>
+        <div className="post-main">
+          <header className="post-head">
+            <h1>{p.title}</h1>
+            <p className="lede">{p.summary}</p>
+          </header>
+          <div className="prose post-body" dangerouslySetInnerHTML={{ __html: p.html }} />
+        </div>
+      </div>
       <nav className="dossier-next" aria-label="More writing">
         {newer ? <Link href={`/writing/${newer.slug}`} className="hop"><span className="meta">Newer</span>{newer.title}</Link> : <span />}
         <Link href="/writing" className="hop hop-mid"><span className="meta">Back to</span>Writing</Link>

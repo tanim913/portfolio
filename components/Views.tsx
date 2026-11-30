@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { HEAD, SUPA } from "@/lib/supa";
 
 // A page's view count. Counts once per browser session per page, then only reads.
-export default function Views() {
+export default function Views({ sep = " · " }: { sep?: string }) {
   const path = usePathname();
   const [n, setN] = useState<number | null>(null);
   useEffect(() => {
@@ -22,5 +22,5 @@ export default function Views() {
     return () => { live = false; };
   }, [path]);
   if (!n) return null;
-  return <span className="views"> · {n.toLocaleString("en")} {n === 1 ? "view" : "views"}</span>;
+  return <span className="views">{sep}{n.toLocaleString("en")} {n === 1 ? "view" : "views"}</span>;
 }

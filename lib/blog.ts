@@ -11,9 +11,13 @@ export type Origin = (typeof ORIGINS)[number];
 export type Post = {
   slug: string; title: string; date: string; summary: string; tags: string[];
   origin: Origin; project?: string; minutes: number; html: string;
+  headings: { id: string; text: string }[];
 };
 
 const slugify = (t: string) => t.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const plain = (h: string) =>
+  h.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
 const marked = new Marked({
   gfm: true,
@@ -44,6 +48,7 @@ function load(file: string): Post {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`content/blog/${file}: date must be YYYY-MM-DD`);
   if (!ORIGINS.includes(meta.origin as Origin)) throw new Error(`content/blog/${file}: origin must be ${ORIGINS.join("|")}`);
   const body = m[2];
+  const html = marked.parse(body) as string;
   return {
     slug,
     title: meta.title,
@@ -53,7 +58,8 @@ function load(file: string): Post {
     origin: meta.origin as Origin,
     project: meta.project || undefined,
     minutes: Math.max(1, Math.round(body.replace(/```[\s\S]*?```/g, " ").split(/\s+/).length / 220)),
-    html: marked.parse(body) as string,
+    html,
+    headings: [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((h) => ({ id: h[1], text: plain(h[2]) })),
   };
 }
 

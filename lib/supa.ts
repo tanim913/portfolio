@@ -1,7 +1,9 @@
 // The portfolio's own Supabase project (free plan, Singapore). The publishable key is public by design:
 // what a visitor may do (send, sign, count a view, read) is decided by the RLS rules in supabase/schema.sql.
-export const SUPA = "https://rooqarrrmuuqkiuqhpsc.supabase.co/rest/v1";
-export const HEAD = { apikey: "sb_publishable_m_PQgwm17KpNiG27gk0k4g_8po2v4PM", "Content-Type": "application/json" };
+export const SUPA_URL = "https://rooqarrrmuuqkiuqhpsc.supabase.co";
+export const PUBLIC_KEY = "sb_publishable_m_PQgwm17KpNiG27gk0k4g_8po2v4PM";
+export const SUPA = `${SUPA_URL}/rest/v1`;
+export const HEAD = { apikey: PUBLIC_KEY, "Content-Type": "application/json" };
 
 // Server-side read, cached for `revalidate` seconds. Returns null when Supabase is down or paused,
 // so a page never fails because of it.

@@ -1,4 +1,5 @@
 -- Portfolio database (Supabase, free plan). Run once in the SQL editor; safe to re-run.
+-- After this file, ALWAYS run supabase/hardening.sql: it replaces hit() and throttle() with the per-visitor versions.
 -- The site talks to it only with the publishable (anon) key, so every rule lives here, in RLS.
 -- The owner reads messages, approves signals and edits site_content in the Supabase table editor.
 
@@ -87,3 +88,45 @@ grant insert (name, email, body) on public.messages to anon;
 grant insert (name, body) on public.signals to anon;
 grant select (id, created_at, name, body, approved) on public.signals to anon;
 grant select on public.views, public.site_content to anon;
+
+-- ——— Owner dashboard (/admin) ———
+-- The owner signs in with an email link; only this address gets the rights below. Sign-ups are
+-- switched off in Auth settings after the owner's account exists, so nobody else can get a session.
+alter table public.messages add column if not exists read boolean not null default false;
+
+create or replace function public.is_owner() returns boolean
+language sql stable set search_path = '' as $$
+  -- pinned to the owner's account id (created 2026-11-30) as well as the address
+  select auth.uid() = '1496aa11-846d-4566-862c-d0e59d7bfe09'::uuid
+     and coalesce(auth.jwt() ->> 'email', '') = 'tanim.aziz913@gmail.com'
+$$;
+revoke all on function public.is_owner() from public, anon;
+grant execute on function public.is_owner() to authenticated;
+
+drop policy if exists "owner reads messages" on public.messages;
+create policy "owner reads messages" on public.messages for select to authenticated using (public.is_owner());
+drop policy if exists "owner marks messages" on public.messages;
+create policy "owner marks messages" on public.messages for update to authenticated using (public.is_owner()) with check (public.is_owner());
+drop policy if exists "owner deletes messages" on public.messages;
+create policy "owner deletes messages" on public.messages for delete to authenticated using (public.is_owner());
+
+drop policy if exists "owner reads signals" on public.signals;
+create policy "owner reads signals" on public.signals for select to authenticated using (public.is_owner());
+drop policy if exists "owner approves signals" on public.signals;
+create policy "owner approves signals" on public.signals for update to authenticated using (public.is_owner()) with check (public.is_owner());
+drop policy if exists "owner deletes signals" on public.signals;
+create policy "owner deletes signals" on public.signals for delete to authenticated using (public.is_owner());
+
+drop policy if exists "owner edits site_content" on public.site_content;
+create policy "owner edits site_content" on public.site_content for update to authenticated using (public.is_owner()) with check (public.is_owner());
+drop policy if exists "owner reads views" on public.views;
+create policy "owner reads views" on public.views for select to authenticated using (public.is_owner());
+drop policy if exists "owner reads site_content" on public.site_content;
+create policy "owner reads site_content" on public.site_content for select to authenticated using (true);
+
+-- column-level: the owner can flip read/approved and edit the text, nothing else
+grant select, delete on public.messages, public.signals to authenticated;
+grant update (read) on public.messages to authenticated;
+grant update (approved) on public.signals to authenticated;
+grant select on public.views, public.site_content to authenticated;
+grant update (value, updated_at) on public.site_content to authenticated;
