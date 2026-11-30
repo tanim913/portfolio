@@ -12,7 +12,7 @@ export default function Nav() {
       <Link className="brand" href="/">Azizullah Tanim</Link>
       <nav aria-label="Galaxies">
         <ul>
-          {galaxies.map((g) => (
+          {galaxies.filter((g) => g.id !== "hobby").map((g) => (
             <li key={g.id}>
               <Link href={g.path} data-jump={g.id} data-brief aria-current={path.startsWith(g.path) ? "page" : undefined}>
                 {g.name.split(" ")[0]}
@@ -20,7 +20,12 @@ export default function Nav() {
               </Link>
             </li>
           ))}
-          <li><Link href="/writing" aria-current={path.startsWith("/writing") ? "page" : undefined}>Writing</Link></li>
+          <li><Link href="/writing" data-jump="notes" data-brief aria-current={path.startsWith("/writing") ? "page" : undefined}>Dev notes</Link></li>
+          {galaxies.filter((g) => g.id === "hobby").map((g) => (
+            <li key={g.id}>
+              <Link href={g.path} data-jump={g.id} data-brief aria-current={path.startsWith(g.path) ? "page" : undefined}>{g.name}</Link>
+            </li>
+          ))}
         </ul>
       </nav>
       <div className="top-act">

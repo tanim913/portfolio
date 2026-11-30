@@ -12,14 +12,15 @@ import { usePathname, useRouter } from "next/navigation";
 //            twist toward you, the hands spin to a blur, and the light opens onto the new page
 //   other    an eight-blade lens aperture twists shut, a scan line reads it, then it opens
 //   hobby    a ruled page swings in on its spine, writes itself in ink, and turns away
+//   notes    a source listing types itself and scrolls under a caret (the Dev notes header link)
 // Each film covers the screen while the route changes behind it. Home entrances ([data-jump]) play it
 // in full; header links ([data-jump][data-brief]) play it at double speed. Project doors (a.door) get
 // only a short fade out; every page then rises in through app/template.tsx.
 
-type Kind = "office" | "personal" | "other" | "hobby";
+type Kind = "office" | "personal" | "other" | "hobby" | "notes";
 type State = { kind: Kind; href: string; brief: boolean; x: number; y: number; out: boolean };
 
-const KINDS: Kind[] = ["office", "personal", "other", "hobby"];
+const KINDS: Kind[] = ["office", "personal", "other", "hobby", "notes"];
 const rnd = (i: number) => {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
@@ -60,16 +61,16 @@ const DIAL = Array.from({ length: 60 }, (_, i) => {
   return `M${(Math.sin(a) * r1).toFixed(2)} ${(-Math.cos(a) * r1).toFixed(2)}L${(Math.sin(a) * r2).toFixed(2)} ${(-Math.cos(a) * r2).toFixed(2)}`;
 }).join("");
 
-// time-tunnel flares: per layer, a few straight radial streaks leaving the core. Each is drawn twice:
-// a wide blurred glow underneath and a thin core with a bright head on top, so it reads as light
-// leaving a soft flare behind it. Scaling the layer outward stretches them.
-const WARP = Array.from({ length: 6 }, (_, l) => {
+// time-tunnel flares: per layer, a few straight radial streaks leaving the core. Each is drawn as a
+// wide faint halo under a thin core with a bright head, so it reads as light leaving a soft flare
+// behind it, without any blur filter (filters on big scaling layers are what made phones stutter).
+const WARP = Array.from({ length: 4 }, (_, l) => {
   let cool = "", hot = "", heads = "";
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 12; i++) {
     const a = rnd(l * 100 + i) * Math.PI * 2, r = 6 + rnd(l * 100 + i + 50) * 34, len = 26 + rnd(l * 100 + i + 25) * 40;
     const pt = (t: number) => `${(Math.cos(a) * (r + len * t)).toFixed(1)} ${(Math.sin(a) * (r + len * t)).toFixed(1)}`;
     const seg = `M${pt(0)}L${pt(1)}`;
-    if ((l * 14 + i) % 13 === 0) hot += seg; else cool += seg;
+    if ((l * 12 + i) % 11 === 0) hot += seg; else cool += seg;
     heads += `M${pt(1)}l0.01 0`; // a round-capped dot: the flare's bright head
   }
   return { cool, hot, heads };
@@ -82,10 +83,6 @@ function Personal({ brief }: { brief: boolean }) {
       <div className="jt-warp">
         {WARP.map((w, i) => (
           <div key={i} className="jt-warp-l" style={v({ "--i": i })}>
-            <svg className="glow" viewBox="-100 -100 200 200">
-              <path d={w.cool} style={{ stroke: `url(#jt-c${i})` }} />
-              <path d={w.hot} style={{ stroke: `url(#jt-h${i})` }} />
-            </svg>
             <svg className="core" viewBox="-100 -100 200 200">
               <defs>
                 <radialGradient id={`jt-c${i}`} gradientUnits="userSpaceOnUse" r={100}>
@@ -98,6 +95,7 @@ function Personal({ brief }: { brief: boolean }) {
                   <stop offset="1" stopColor="var(--signal)" stopOpacity={1} />
                 </radialGradient>
               </defs>
+              <path className="halo" d={w.cool} style={{ stroke: `url(#jt-c${i})` }} />
               <path d={w.cool} style={{ stroke: `url(#jt-c${i})` }} />
               <path d={w.hot} style={{ stroke: `url(#jt-h${i})` }} />
               <path className="head" d={w.heads} style={{ stroke: `url(#jt-c${i})` }} />
@@ -106,8 +104,8 @@ function Personal({ brief }: { brief: boolean }) {
         ))}
       </div>
       <div className="jt-rings">
-        {Array.from({ length: brief ? 6 : 10 }, (_, i) => (
-          <div key={i} className={`jt-ring${i === 4 ? " hot" : ""}`} style={v({ "--i": i, "--turn": `${i % 2 ? -1 : 1}` })}>
+        {Array.from({ length: brief ? 4 : 6 }, (_, i) => (
+          <div key={i} className={`jt-ring${i === 3 ? " hot" : ""}`} style={v({ "--i": i, "--turn": `${i % 2 ? -1 : 1}` })}>
             <svg viewBox="-110 -110 220 220"><circle r={100} /><path d={DIAL} /></svg>
           </div>
         ))}
@@ -153,7 +151,27 @@ function Hobby() {
   );
 }
 
-const ART: Record<Kind, (p: { brief: boolean }) => React.JSX.Element> = { office: Office, personal: Personal, other: Other, hobby: Hobby };
+// dev notes: a source listing types itself line by line and scrolls up under a caret, like a log
+// being written; one line is the red "found it" moment. Every line is one div that only scales.
+const LISTING = Array.from({ length: 26 }, (_, i) => ({ indent: [0, 1, 2, 2, 1, 2, 3, 1, 0, 1][i % 10], w: 0.22 + rnd(i * 3 + 7) * 0.5 }));
+
+function Notes({ brief }: { brief: boolean }) {
+  return (
+    <div className="jn">
+      <div className="jn-sheet">
+        <div className="jn-list">
+          {LISTING.map((l, i) => (
+            <i key={i} className={i === 11 ? "hot" : undefined} style={v({ "--i": i, "--in": l.indent, "--w": l.w })} />
+          ))}
+        </div>
+        <b className="jn-caret" />
+      </div>
+      {!brief && <p className="jn-read">Dev notes · written from real work</p>}
+    </div>
+  );
+}
+
+const ART: Record<Kind, (p: { brief: boolean }) => React.JSX.Element> = { office: Office, personal: Personal, other: Other, hobby: Hobby, notes: Notes };
 
 export default function Jump() {
   const router = useRouter();

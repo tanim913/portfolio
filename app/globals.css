@@ -1051,23 +1051,20 @@ main.cloth { position: relative; z-index: 1; padding-top: var(--head); }
   background: radial-gradient(circle at 50% 50%, rgba(var(--space-rgb), 0) 0, rgba(var(--space-rgb), 0.7) 20vmax, var(--panel) 46vmax, var(--panel-2) 70vmax);
   animation: j-show calc(520ms * var(--k)) ease calc(120ms * var(--k)) forwards; }
 .jt-warp { inset: 0; animation: jt-in calc(700ms * var(--k)) var(--eo) both; }
-.jt-warp-l { left: 50%; top: 50%; width: 120vmax; height: 120vmax; margin: -60vmax 0 0 -60vmax; opacity: 0;
-  animation: jt-warp calc(1200ms * var(--k)) cubic-bezier(0.45, 0, 0.9, 0.55) calc((120ms + var(--i) * 200ms) * var(--k)) infinite; }
+/* loops run at fixed speeds (not scaled by --k), so the header's brief version is shorter, not frantic */
+.jt-warp-l { left: 50%; top: 50%; width: 100vmax; height: 100vmax; margin: -50vmax 0 0 -50vmax; opacity: 0; will-change: transform, opacity;
+  animation: jt-warp 1700ms cubic-bezier(0.45, 0, 0.9, 0.55) calc(var(--i) * 425ms) infinite; }
 /* each path carries its gradient stroke inline (inline style beats the shared .jump svg path rule) */
 .jump .jt-warp-l svg { position: absolute; inset: 0; }
-.jump .jt-warp-l svg path { stroke-linecap: round; vector-effect: none; }
-/* the flare: a wide soft smear underneath, a thin bright core and head on top; the blur sits under
-   the layer's scale, so the smear widens as the flares rush toward you */
-.jump .jt-warp-l .glow { filter: blur(4px); opacity: 0.5; }
-.jump .jt-warp-l .glow path { stroke-width: 0.85; }
-.jump .jt-warp-l .core { filter: blur(0.5px); }
-.jump .jt-warp-l .core path { stroke-width: 0.28; }
-.jump .jt-warp-l .core path.head { stroke-width: 1.1; }
+.jump .jt-warp-l svg path { stroke-linecap: round; vector-effect: none; stroke-width: 0.3; }
+/* the flare: a wide faint halo under a thin core and a bright head; no blur filter, so it stays on the GPU */
+.jump .jt-warp-l svg path.halo { stroke-width: 2.4; opacity: 0.12; }
+.jump .jt-warp-l svg path.head { stroke-width: 1.1; }
 @keyframes jt-warp { 0% { transform: scale(0.25); opacity: 0; } 30% { opacity: 1; } 72% { opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
 .jt-rings { inset: 0; animation: jt-in calc(700ms * var(--k)) var(--eo) both; }
 @keyframes jt-in { from { transform: translate(calc(var(--x) - 50vw), calc(var(--y) - 50vh)) scale(0.6); } }
-.jt-ring { left: 50%; top: 50%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; opacity: 0;
-  animation: jt-ring calc(1250ms * var(--k)) var(--in) calc(var(--i) * 125ms * var(--k)) infinite; }
+.jt-ring { left: 50%; top: 50%; width: 110vmax; height: 110vmax; margin: -55vmax 0 0 -55vmax; opacity: 0; will-change: transform, opacity;
+  animation: jt-ring 1800ms var(--in) calc(var(--i) * 300ms) infinite; }
 .jt-ring svg path { stroke-width: 0.7; vector-effect: none; }
 .jt-ring svg circle { stroke-width: 0.35; vector-effect: none; }
 .jt-ring.hot svg path, .jt-ring.hot svg circle { stroke: var(--signal); }
@@ -1075,17 +1072,17 @@ main.cloth { position: relative; z-index: 1; padding-top: var(--head); }
   0% { transform: rotate(0deg) scale(0.03); opacity: 0; }
   15% { opacity: 1; }
   88% { opacity: 0.85; }
-  100% { transform: rotate(calc(var(--turn) * 140deg)) scale(1); opacity: 0; }
+  100% { transform: rotate(calc(var(--turn) * 120deg)) scale(1); opacity: 0; }
 }
 .jt-core { left: 50%; top: 50%; width: 36vmax; height: 36vmax; margin: -18vmax 0 0 -18vmax; border-radius: 50%; opacity: 0;
   background: radial-gradient(circle, rgba(var(--ink-rgb), 0.9) 0, rgba(var(--ink-rgb), 0.25) 14%, rgba(var(--ink-rgb), 0) 50%);
-  animation: jt-core calc(700ms * var(--k)) var(--eo) calc(250ms * var(--k)) forwards, jt-pulse calc(900ms * var(--k)) ease-in-out calc(950ms * var(--k)) infinite alternate; }
+  animation: jt-core calc(700ms * var(--k)) var(--eo) calc(250ms * var(--k)) forwards, jt-pulse 900ms ease-in-out calc(950ms * var(--k)) infinite alternate; }
 @keyframes jt-core { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 0.55; } }
 @keyframes jt-pulse { from { opacity: 0.55; } to { opacity: 0.85; } }
 .jt-clock { left: 50%; top: 50%; width: 0; height: 0; animation: j-show calc(400ms * var(--k)) ease calc(300ms * var(--k)) both; }
 .jt-clock i { left: -0.75px; bottom: 0; width: 1.5px; transform-origin: 50% 100%; background: currentColor; }
-.jt-clock .h { height: 34px; animation: spin calc(900ms * var(--k)) linear infinite; }
-.jt-clock .m { height: 54px; background: var(--signal); animation: spin calc(160ms * var(--k)) linear infinite; }
+.jt-clock .h { height: 34px; animation: spin 2400ms linear infinite; }
+.jt-clock .m { height: 54px; background: var(--signal); animation: spin 600ms linear infinite; }
 .jt-clock b { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .jt-read { left: 0; right: 0; top: calc(50% + min(96px, 16vmin)); text-align: center; font: 400 0.62rem/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase;
   color: rgba(var(--ink-rgb), 0.75); animation: j-show calc(400ms * var(--k)) ease calc(520ms * var(--k)) both; }
@@ -1096,6 +1093,28 @@ main.cloth { position: relative; z-index: 1; padding-top: var(--head); }
 @keyframes jt-flash { 0% { transform: scale(0); opacity: 1; } 55% { transform: scale(6); opacity: 1; } 100% { transform: scale(7); opacity: 0; } }
 .jump-personal.out .jt-rings, .jump-personal.out .jt-warp, .jump-personal.out .jt-core, .jump-personal.out .jt-clock, .jump-personal.out .jt-read { animation: j-fade calc(380ms * var(--k)) ease forwards; }
 .jump-personal.out .jt-walls { opacity: 1; animation: j-fade calc(700ms * var(--k)) ease calc(200ms * var(--k)) forwards; }
+
+/* notes: a source listing types itself and scrolls up under a red gutter caret */
+.jn { inset: 0; }
+.jn-sheet { inset: 0; overflow: hidden; background-color: var(--floor);
+  background-image: linear-gradient(90deg, transparent calc(12vw - 30px), rgba(var(--line-rgb), 0.16) calc(12vw - 30px), rgba(var(--line-rgb), 0.16) calc(12vw - 29px), transparent calc(12vw - 29px));
+  animation: jn-in calc(620ms * var(--k)) var(--io) both; }
+@keyframes jn-in { from { transform: translateY(100%); } }
+.jn-list { left: 0; top: 0; width: 100%; will-change: transform;
+  animation: jn-scroll calc(1170ms * var(--k)) linear calc(380ms * var(--k)) both; }
+@keyframes jn-scroll { to { transform: translateY(-780px); } }
+.jn-list i { top: calc(58vh + var(--i) * 30px); left: calc(12vw + var(--in) * 28px); width: calc(var(--w) * 62vw); height: 7px; border-radius: 1px;
+  background: rgba(var(--ink-rgb), 0.34); transform-origin: 0 50%; transform: scaleX(0);
+  animation: jn-type calc(240ms * var(--k)) cubic-bezier(0.3, 0, 0.3, 1) calc((380ms + var(--i) * 45ms) * var(--k)) forwards; }
+.jn-list i.hot { background: var(--signal); }
+@keyframes jn-type { to { transform: scaleX(1); } }
+.jn-caret { position: absolute; left: calc(12vw - 40px); top: calc(58vh - 4px); width: 3px; height: 15px; background: var(--signal);
+  animation: j-show calc(200ms * var(--k)) ease calc(380ms * var(--k)) both, jn-blink 700ms steps(2, jump-none) calc(400ms * var(--k)) infinite; }
+@keyframes jn-blink { 50% { opacity: 0.15; } }
+.jn-read { left: 12vw; top: calc(58vh - 64px); font: 400 0.62rem/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.7); animation: j-show calc(400ms * var(--k)) ease calc(420ms * var(--k)) both; }
+.jump-notes.out .jn { animation: jn-out calc(700ms * var(--k)) var(--io) forwards; }
+@keyframes jn-out { to { transform: translateY(-101%); } }
 
 /* other: lens aperture */
 .ji-iris { left: 50%; top: 50%; width: 0; height: 0; animation: ji-twist calc(820ms * var(--k)) var(--io) calc(80ms * var(--k)) both; }

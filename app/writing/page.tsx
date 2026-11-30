@@ -5,20 +5,20 @@ import { galaxies } from "@/app/registry";
 import { longDate, posts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Writing · K. M. Azizullah Tanim",
+  title: "Dev notes · K. M. Azizullah Tanim",
   description: "Notes from real work: the problems I met building Odoo client systems and my own apps, and how I solved them.",
 };
 
-export default function Writing() {
+export default function DevNotes() {
   const list = posts();
   const from = (o: string) => galaxies.find((g) => g.id === o)?.name ?? o;
   return (
     <article className="dossier wrap">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Writing</span></nav>
+      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Dev notes</span></nav>
       <header className="dossier-head">
-        <span className="dossier-emblem" aria-hidden="true"><Emblem name="quill" size={84} /></span>
+        <span className="dossier-emblem" aria-hidden="true"><Emblem name="brackets" size={84} /></span>
         <div>
-          <h1>Writing</h1>
+          <h1>Dev notes</h1>
           <p className="meta">{list.length ? `${list.length} ${list.length === 1 ? "post" : "posts"} · newest first` : "Log opens soon"}</p>
           <p className="lede">Notes from real work: problems I met building client systems and my own apps, how I worked through them, and what another developer can take from it.</p>
         </div>

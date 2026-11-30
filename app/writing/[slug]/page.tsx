@@ -29,7 +29,7 @@ export default async function Post({ params }: PageProps<"/writing/[slug]">) {
   const project = p.project ? entries.find((e) => e.slug === p.project) : undefined;
   return (
     <article className="dossier wrap post">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/writing">Writing</Link><span>/</span><span aria-current="page">{p.title}</span></nav>
+      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/writing">Dev notes</Link><span>/</span><span aria-current="page">{p.title}</span></nav>
       <div className="post-grid">
         <aside className="post-rail" aria-label="About this post">
           <dl className="post-facts">
@@ -54,9 +54,9 @@ export default async function Post({ params }: PageProps<"/writing/[slug]">) {
           <div className="prose post-body" dangerouslySetInnerHTML={{ __html: p.html }} />
         </div>
       </div>
-      <nav className="dossier-next" aria-label="More writing">
+      <nav className="dossier-next" aria-label="More dev notes">
         {newer ? <Link href={`/writing/${newer.slug}`} className="hop"><span className="meta">Newer</span>{newer.title}</Link> : <span />}
-        <Link href="/writing" className="hop hop-mid"><span className="meta">Back to</span>Writing</Link>
+        <Link href="/writing" className="hop hop-mid"><span className="meta">Back to</span>Dev notes</Link>
         {older ? <Link href={`/writing/${older.slug}`} className="hop hop-next"><span className="meta">Older</span>{older.title}</Link> : <span />}
       </nav>
     </article>
