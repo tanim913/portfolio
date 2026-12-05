@@ -18,7 +18,7 @@ export type Entry = {
 
 export const galaxies: { id: Galaxy; path: string; name: string; tagline: string; specialty: string }[] = [
   { id: "office", path: "/work", name: "Office work", tagline: "Client systems on every Odoo version from 15 to 20.", specialty: "Barred spiral · 13 systems" },
-  { id: "personal", path: "/launches", name: "Personal work", tagline: "Apps I designed, built and released myself.", specialty: "Open clusters · 16 launches" },
+  { id: "personal", path: "/launches", name: "Personal work", tagline: "Apps I designed, built and released myself.", specialty: "Open clusters · 17 launches" },
   { id: "other", path: "/beyond", name: "Other work", tagline: "Teaching, research, education and where it began.", specialty: "Lenticular · 9 records" },
   { id: "hobby", path: "/hobby", name: "Hobby", tagline: "I write as a hobby.", specialty: "Nebula · writing" },
 ];
@@ -40,6 +40,7 @@ export const entries: Entry[] = [
   { slug: "early-and-smaller-work", galaxy: "office", file: "office/early-and-smaller-work.md", group: "more", emblem: "spark", title: "First assignments and smaller work", meta: "Odoo 15–20 · 2023–26", short: "Cost analysis, seller reports, permission rules, forced login and other short jobs." },
 
   // ——— personal: open clusters
+  { slug: "kilnmate", galaxy: "personal", file: "personal/kilnmate.md", group: "Web", emblem: "knight", featured: true, title: "Kilnmate", meta: "three.js · GLSL · Supabase", short: "Online chess on a ceramic 3D board: rated games, bots, tournaments, and a server nobody can cheat." },
   { slug: "treader", galaxy: "personal", file: "personal/treader.md", group: "Web", emblem: "book", featured: true, title: "treader", meta: "Next.js · Supabase", short: "A book-publishing site where users publish their writing chapter by chapter, with copy-proof text." },
   { slug: "fairsix", galaxy: "personal", file: "personal/fairsix.md", group: "Web", emblem: "die", featured: true, title: "fairsix", meta: "JavaScript · Firebase", short: "Online Ludo with dice nobody can rig, from commit–reveal hash chains." },
   { slug: "prisoners-dilemma", galaxy: "personal", file: "personal/prisoners-dilemma.md", group: "Web", emblem: "duel", title: "prisoners_dilemma", meta: "JavaScript · Supabase", short: "The repeated prisoner's dilemma against 25 classic strategies." },

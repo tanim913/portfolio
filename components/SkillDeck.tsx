@@ -17,12 +17,14 @@ const ODOO: Skill[] = [
 ];
 
 const STACK: Skill[] = [
+  { name: "3D, WebGL and shaders", kind: "three.js · GLSL", proof: ["Kilnmate", "octanoia", "prisoners_dilemma woodcuts", "This site's starfield"], href: "/launches/kilnmate" },
+  { name: "Rive and Lottie motion", kind: "Motion", proof: ["Kilnmate"], href: "/launches/kilnmate" },
   { name: "Next.js and React", kind: "Web", proof: ["treader", "octanoia"], href: "/launches/treader" },
-  { name: "Supabase and Postgres RLS", kind: "Data", proof: ["treader", "Enough", "prisoners_dilemma"], href: "/launches/treader" },
+  { name: "Supabase and Postgres RLS", kind: "Data", proof: ["Kilnmate", "treader", "Enough", "prisoners_dilemma"], href: "/launches/treader" },
   { name: "Flutter and Dart", kind: "Mobile", proof: ["emberwit", "tcode-mobile", "Enough"], href: "/launches/emberwit" },
   { name: "On-device AI", kind: "llama.cpp", proof: ["emberwit"], href: "/launches/emberwit" },
   { name: "LLM tool calling", kind: "AI", proof: ["AI inventory assistant", "odoo-migrate-to-20"], href: "/launches/odoo-migrate-to-20" },
-  { name: "Cryptography and real time", kind: "Web", proof: ["fairsix commit–reveal dice"], href: "/launches/fairsix" },
+  { name: "Cryptography and real time", kind: "Web", proof: ["fairsix commit–reveal dice", "Kilnmate online play"], href: "/launches/fairsix" },
   { name: "Kotlin and Android", kind: "Mobile", proof: ["plain_launcher"], href: "/launches/plain-launcher" },
   { name: "Desktop apps", kind: "C# · Electron", proof: ["Keyboard Auto Toggle", "mdlens"], href: "/launches/mdlens" },
   { name: "Machine learning and vision", kind: "Python", proof: ["Chest X-ray paper", "Glass classification"], href: "/beyond/research" },

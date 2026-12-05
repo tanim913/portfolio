@@ -75,7 +75,7 @@ function Personal({ brief }: { brief: boolean }) {
           <b className="jl-live" />
         </div>
       ))}
-      {!brief && <p className="jl-read">16 launches · web · desktop · mobile</p>}
+      {!brief && <p className="jl-read">17 launches · web · desktop · mobile</p>}
     </>
   );
 }

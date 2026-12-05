@@ -212,6 +212,13 @@ export const own: { id: Thread; anchor: string; title: string; intro: string; pr
     intro: "Sites and games that run in the browser, with real back ends and real security.",
     projects: [
       {
+        name: "Kilnmate",
+        line: "Online chess on a ceramic 3D board with hand-written shaders: rated games, nine Stockfish bots, game review, puzzles and tournaments. Moves, clocks and ratings are settled in the database, so the browser can't cheat.",
+        stack: "three.js · GLSL · Rive · Lottie · Supabase",
+        featured: true,
+        links: [{ label: "Play", href: "https://kilnmate.pages.dev" }],
+      },
+      {
         name: "treader",
         line: "A book-publishing site where users publish their writing chapter by chapter. The text is scrambled on the server and only a matching custom font makes it readable, so copy-paste gives gibberish.",
         stack: "Next.js · Supabase · row-level security",
@@ -371,7 +378,8 @@ export const university = [
 
 export const tools: { area: string; items: string }[] = [
   { area: "Odoo", items: "Versions 15–20, Community and Enterprise, Odoo.sh · ORM, QWeb, Owl · website, eCommerce and portal · CRM, Sales, Inventory, POS · version migration" },
-  { area: "Web", items: "Python, JavaScript, TypeScript · React, Next.js · PostgreSQL, Supabase, Firebase · REST APIs" },
+  { area: "Web", items: "Python, JavaScript, TypeScript · React, Next.js, Preact · PostgreSQL, Supabase, Firebase · REST APIs" },
+  { area: "3D and motion", items: "three.js and WebGL · GLSL shaders · Rive · Lottie" },
   { area: "Mobile", items: "Flutter and Dart · Kotlin" },
   { area: "Desktop", items: "C# and .NET · Electron · C and C++" },
   { area: "Data and AI", items: "scikit-learn · CNNs and U-Net · llama.cpp · LLM tool calling" },
