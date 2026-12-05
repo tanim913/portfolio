@@ -24,6 +24,7 @@ const STACK: Skill[] = [
   { name: "Flutter and Dart", kind: "Mobile", proof: ["emberwit", "tcode-mobile", "Enough"], href: "/launches/emberwit" },
   { name: "On-device AI", kind: "llama.cpp", proof: ["emberwit"], href: "/launches/emberwit" },
   { name: "LLM tool calling", kind: "AI", proof: ["AI inventory assistant", "odoo-migrate-to-20"], href: "/launches/odoo-migrate-to-20" },
+  { name: "Web app security", kind: "Web", proof: ["treader hardening", "Kilnmate", "This site's pentest"], href: "/launches/treader" },
   { name: "Cryptography and real time", kind: "Web", proof: ["fairsix commit–reveal dice", "Kilnmate online play"], href: "/launches/fairsix" },
   { name: "Kotlin and Android", kind: "Mobile", proof: ["plain_launcher"], href: "/launches/plain-launcher" },
   { name: "Desktop apps", kind: "C# · Electron", proof: ["Keyboard Auto Toggle", "mdlens"], href: "/launches/mdlens" },
