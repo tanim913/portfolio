@@ -28,7 +28,15 @@
   - saved quotes keep their key, so bookmarks still render.
 
   The product says plainly that screenshots can't be blocked.
-- **Security in the database:** 7 SQL migrations with about 57 row-level-security statements. Notes and progress are private per reader, drafts are visible only to their writer, and moderation is admin-only.
+- **Security in the database:** row-level security on every table. Notes and progress are private per reader, drafts are visible only to their writer, and moderation is admin-only.
+- **Security hardening (Dec 2026), found by attacking my own site:**
+  - closed an open redirect after sign-in (`/login?next=/\evil.com`): the redirect check now rejects backslashes and control characters and compares the parsed origin;
+  - a strict Content-Security-Policy (only the site, its Supabase project and Google avatars), no framing, nosniff, Referrer-Policy, Permissions-Policy and COOP; private pages are noindex; sign-out accepts same-origin requests only;
+  - read counts can no longer be inflated: only the app's rate-limited read route records a read;
+  - column-level insert grants, so a writer can't set fields that only admins or the database should set;
+  - cover and avatar links limited to the site's own storage and Google, so an outside image can't log every reader's IP address;
+  - size limits, per-account rate limits on writes, and a check that reading progress points at a chapter of that book;
+  - who is an admin or banned is no longer readable through the API.
 - **A deliberate visual system:** the "Bookcloth and Stamp" design (cloth-colored book boards, a gilt accent, pencil ticks and margin numerals, a 404 page in the same style) is written up in `DESIGN.md`. Positioning and audience are in `PRODUCT.md`.
 - **Publishing pipeline:** scripts add chapters from my writing tool as drafts and publish them only after I approve.
 
