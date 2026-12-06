@@ -7,7 +7,7 @@ origin: personal
 project: treader
 ---
 
-[treader](https://github.com/tanim913/treader) is a site where writers publish books chapter by chapter. Writers asked one thing early on: can people just copy my chapters and post them somewhere else? On a normal website the answer is yes. The text is in the HTML, select-all works, and a scraper can read the page in a second.
+[treader](https://treader-ashy.vercel.app) is a site where writers publish books chapter by chapter. Writers asked one thing early on: can people just copy my chapters and post them somewhere else? On a normal website the answer is yes. The text is in the HTML, select-all works, and a scraper can read the page in a second.
 
 I wanted a reader to see clean, normal text while the page source, the network response and the clipboard only ever held gibberish. The trick that made it work is old typography: a font decides what each character looks like, so a font can draw one letter as another.
 
@@ -15,7 +15,7 @@ I wanted a reader to see clean, normal text while the page source, the network r
 
 The server never sends the real text. Before a chapter leaves the server, every letter is swapped using a substitution key, a shuffled alphabet. Each class is shuffled within itself, lowercase among lowercase, uppercase among uppercase and digits among digits, so capitals and numbers still behave like capitals and numbers. Spaces and punctuation stay as they are, so lines break and wrap where they should.
 
-The scrambling code is short. From [`src/lib/cipher/index.ts`](https://github.com/tanim913/treader/blob/main/src/lib/cipher/index.ts):
+The scrambling code is short. From `src/lib/cipher/index.ts`:
 
 ```ts
 const scramble = (t: string, m: Map<string, string>) => {
@@ -32,7 +32,7 @@ export function scrambleBlocks(blocks: Block[], k: number): Block[] {
 
 The browser then needs a font that draws each scrambled letter as the real one. A font file has a character map, the cmap table, which links each character code to a glyph, the drawn shape. If the key turns `e` into `q`, I edit the cmap so that code `q` points at the glyph for `e`. The page holds `q`, and the reader sees `e`.
 
-I build these fonts with a Python script using fontTools, from two open-licensed typefaces: Literata for serif reading and Atkinson Hyperlegible for sans. From [`scripts/make_cipher_fonts.py`](https://github.com/tanim913/treader/blob/main/scripts/make_cipher_fonts.py):
+I build these fonts with a Python script using fontTools, from two open-licensed typefaces: Literata for serif reading and Atkinson Hyperlegible for sans. From `scripts/make_cipher_fonts.py`:
 
 ```python
 # Read the real mapping once: the cmap subtables can share one dict,

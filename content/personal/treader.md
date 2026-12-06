@@ -8,7 +8,7 @@
 | When | Nov 2026 |
 | Stack | Next.js 16 (App Router, TypeScript, React 19), Supabase (Postgres, Google sign-in, row-level security, Storage), Tiptap editor, Vercel; Python scripts; Kokoro text-to-speech on a free cloud GPU |
 | Live | https://treader-ashy.vercel.app |
-| Code | github.com/tanim913/treader |
+| Code | Private (source made private in Dec 2026) |
 
 ## What it does
 - **Readers:** anyone can read without an account. Signing in with Google adds margin notes and bookmarks on selected text, reading progress across devices, follows, likes and comments. Reading settings follow the account, and a reading page is just paper and ink.

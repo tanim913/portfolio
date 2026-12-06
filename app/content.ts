@@ -223,7 +223,7 @@ export const own: { id: Thread; anchor: string; title: string; intro: string; pr
         line: "A book-publishing site where users publish their writing chapter by chapter. The text is scrambled on the server and only a matching custom font makes it readable, so copy-paste gives gibberish.",
         stack: "Next.js · Supabase · row-level security",
         featured: true,
-        links: [{ label: "Live", href: "https://treader-ashy.vercel.app" }, gh("treader")],
+        links: [{ label: "Live", href: "https://treader-ashy.vercel.app" }],
       },
       {
         name: "fairsix",
