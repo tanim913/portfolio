@@ -6,7 +6,7 @@
 |---|---|
 | Type | Solo project, Dec 2026; live web platform. Source is private. |
 | Stack | Vite, TypeScript, Preact with signals, Three.js with hand-written GLSL, Rive, Lottie, Stockfish 19 (WASM in a Web Worker), chess.js, Supabase (Postgres, Google sign-in, RLS, Realtime, edge function, pg_cron), Cloudflare Pages |
-| Play | kilnmate.pages.dev |
+| Play | https://kilnmate.pages.dev |
 
 ## The board
 - **A WebGL scene that stays mounted across every screen.** Each screen tells the stage how much room its panels take, and the camera re-centres the board.
