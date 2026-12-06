@@ -29,7 +29,7 @@
 
   The product says plainly that screenshots can't be blocked.
 - **Security in the database:** row-level security on every table. Notes and progress are private per reader, drafts are visible only to their writer, and moderation is admin-only.
-- **Security hardening (Dec 2026), found by attacking my own site:**
+- **Security hardening (Dec 2026):**
   - closed an open redirect after sign-in (`/login?next=/\evil.com`): the redirect check now rejects backslashes and control characters and compares the parsed origin;
   - a strict Content-Security-Policy (only the site, its Supabase project and Google avatars), no framing, nosniff, Referrer-Policy, Permissions-Policy and COOP; private pages are noindex; sign-out accepts same-origin requests only;
   - read counts can no longer be inflated: only the app's rate-limited read route records a read;
