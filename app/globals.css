@@ -1218,6 +1218,13 @@ main.cloth { position: relative; z-index: 1; padding-top: var(--head); }
 .log-entry:hover .log-title { color: var(--strong); }
 .log-sum { color: var(--ink-2); max-width: 70ch; }
 .log-side { white-space: nowrap; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 32px; font: 400 0.72rem/1 var(--mono); letter-spacing: 0.08em; }
+.pager ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pager a { position: relative; display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--ink-2); text-decoration: none; }
+.pager > a:last-child { justify-self: end; }
+.pager > a:first-child { justify-self: start; }
+.pager a:hover, .pager a[aria-current] { color: var(--ink); }
+.pager a[aria-current]::after { content: ""; position: absolute; bottom: 8px; width: 16px; height: 1px; background: var(--signal); }
 /* post page: a sticky instrument rail beside a long-form column; code breaks out to the right */
 .post-grid { display: grid; grid-template-columns: minmax(190px, 228px) minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); align-items: start; }
 .post-rail { position: sticky; top: calc(var(--head) + 28px); display: grid; gap: 32px; max-height: calc(100vh - var(--head) - 56px); overflow: auto; scrollbar-width: thin; }
